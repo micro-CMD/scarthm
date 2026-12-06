@@ -8,7 +8,6 @@
 | --- | --- |
 | `scarthm.sb3` | 扩展版，使用 `scarthmWheel` / `scarthmCrypto` / `scarthmAudio` 三个自定义扩展 |
 | `scarthm_concept.sb3` | 概念版，**0 扩展**，全部逻辑用原生积木实现 |
-| `scarthm.html` | 可直接在浏览器打开的独立页面 |
 
 两版设置码格式不同，互不通用：
 
