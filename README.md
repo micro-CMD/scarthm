@@ -41,4 +41,4 @@
 
 ## 说明
 
-`.sb3` 为 Scratch 3 项目格式，可用 [TurboWarp](https://github.com/TurboWarp/desktop) 或 [Scratch](scratch.mit.edu) 打开。
+`.sb3` 为 Scratch 3 项目格式，可用 [TurboWarp](https://github.com/TurboWarp/desktop) 或 [Scratch](https://scratch.mit.edu) 打开。
