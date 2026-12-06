@@ -3,3 +3,5 @@ desktop.ini
 .DS_Store
 node_modules/
 *.log
+*.sb3.gz
+*.zip
