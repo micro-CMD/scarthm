@@ -27,7 +27,7 @@
 
 ## 设置
 
-设置页支持滚动，包含：
+设置页包含：
 
 - 判定偏移
 - 谱面流速
@@ -41,4 +41,4 @@
 
 ## 说明
 
-`.sb3` 为 Scratch 3 项目格式，可用 [TurboWarp](https://turbowarp.org/) 或 Scratch 打开。
+`.sb3` 为 Scratch 3 项目格式，可用 [TurboWarp](https://github.com/TurboWarp/desktop) 或 [Scratch](scratch.mit.edu) 打开。
