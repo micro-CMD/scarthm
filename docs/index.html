@@ -108,7 +108,6 @@
       </p>
       <div class="actions">
         <a class="btn primary" href="https://github.com/micro-CMD/scarthm/releases/tag/beta">下载 .sb3</a>
-        <a class="btn" id="openFull" href="https://turbowarp.org/" target="_blank" rel="noopener">全屏打开</a>
         <a class="btn" href="https://github.com/micro-CMD/scarthm">源码仓库</a>
       </div>
       <p class="note">
@@ -194,7 +193,6 @@
   const labels = { concept: "概念版 · 0 扩展", full: "扩展版 · SC2 设置码" };
   const player = document.getElementById("player");
   const frameLabel = document.getElementById("frameLabel");
-  const openFull = document.getElementById("openFull");
 
   function fileUrl(file) {
     // The concept build ships inside docs/ so it loads same-origin from Pages
@@ -219,8 +217,6 @@
       });
       player.src = embedUrl(files[edition]);
       frameLabel.textContent = labels[edition];
-      openFull.href = "https://turbowarp.org/?project_url=" +
-        encodeURIComponent(fileUrl(files[edition]));
     });
   });
 </script>
