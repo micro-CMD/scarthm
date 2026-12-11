@@ -128,7 +128,7 @@
           </div>
         </div>
         <iframe id="player" title="scarthm playable preview"
-          src="https://turbowarp.org/embed?project_url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fmicro-CMD%2Fscarthm%40main%2Fscarthm_concept.sb3&autoplay&fade=false"
+          src="https://turbowarp.org/embed?project_url=https%3A%2F%2Fraw.githubusercontent.com%2Fmicro-CMD%2Fscarthm%2Fmain%2Fscarthm_concept.sb3&autoplay&fade=false"
           allow="autoplay; fullscreen" allowfullscreen></iframe>
       </div>
       <p class="note">
@@ -192,9 +192,13 @@
   const frameLabel = document.getElementById("frameLabel");
   const openFull = document.getElementById("openFull");
 
+  function fileUrl(file) {
+    // raw.githubusercontent is always fresh and sends CORS headers.
+    return "https://raw.githubusercontent.com/" + REPO + "/main/" + file;
+  }
+
   function embedUrl(file) {
-    // jsDelivr is fast and CORS-enabled; raw.githubusercontent is the fallback.
-    const url = "https://cdn.jsdelivr.net/gh/" + REPO + "@main/" + file;
+    const url = fileUrl(file);
     return "https://turbowarp.org/embed?project_url=" + encodeURIComponent(url) +
            "&autoplay&fade=false";
   }
@@ -208,7 +212,7 @@
       player.src = embedUrl(files[edition]);
       frameLabel.textContent = labels[edition];
       openFull.href = "https://turbowarp.org/?project_url=" +
-        encodeURIComponent("https://cdn.jsdelivr.net/gh/" + REPO + "@main/" + files[edition]);
+        encodeURIComponent(fileUrl(files[edition]));
     });
   });
 </script>
