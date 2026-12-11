@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>scarthm — Scratch / TurboWarp 音游</title>
+<meta name="description" content="scarthm：用 Scratch / TurboWarp 制作的 4K 下落式音乐节奏游戏，内置四首曲目，支持双版本与 0 扩展概念版。">
+<style>
+  :root{
+    --bg:#070b14; --panel:#0e1626; --line:#1d2c45;
+    --cyan:#6fdcff; --pink:#ff5fd2; --gold:#ffd479; --text:#e8f2ff; --dim:#8ba3c0;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--text);
+    font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;}
+  body{background:
+    radial-gradient(900px 500px at 75% -10%, rgba(111,220,255,.14), transparent 60%),
+    radial-gradient(700px 400px at 10% 10%, rgba(255,95,210,.10), transparent 60%),
+    var(--bg);}
+  a{color:var(--cyan);text-decoration:none}
+  a:hover{text-decoration:underline}
+  .wrap{max-width:1120px;margin:0 auto;padding:28px 20px 64px}
+  header{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  .brand{display:flex;align-items:center;gap:14px}
+  .logo{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;
+    background:linear-gradient(135deg,rgba(111,220,255,.22),rgba(255,95,210,.22));
+    border:1px solid var(--line);font-weight:800;color:var(--cyan);font-size:20px}
+  h1{font-size:26px;margin:0;letter-spacing:.14em}
+  .sub{color:var(--dim);font-size:13px;margin-top:2px;letter-spacing:.06em}
+  nav a{margin-left:18px;font-size:14px;color:var(--dim)}
+  nav a:hover{color:var(--text);text-decoration:none}
+  .hero{margin-top:34px;display:grid;grid-template-columns:1.05fr .95fr;gap:26px;align-items:start}
+  @media(max-width:900px){.hero{grid-template-columns:1fr}}
+  .tagline{font-size:34px;line-height:1.25;margin:6px 0 14px;font-weight:800;letter-spacing:.02em}
+  .tagline em{font-style:normal;color:var(--cyan)}
+  .lead{color:var(--dim);line-height:1.8;font-size:15px;max-width:52ch}
+  .pill{display:inline-flex;gap:8px;align-items:center;padding:5px 12px;border:1px solid var(--line);
+    border-radius:999px;color:var(--dim);font-size:12px;letter-spacing:.08em;margin-bottom:10px}
+  .pill b{color:var(--gold);font-weight:600}
+  .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;
+    border:1px solid var(--line);background:#0d1727;color:var(--text);font-size:14px;cursor:pointer;
+    transition:transform .12s ease,border-color .12s ease,background .12s ease}
+  .btn:hover{transform:translateY(-1px);border-color:#33507a;background:#112038;text-decoration:none}
+  .btn.primary{background:linear-gradient(135deg,rgba(111,220,255,.24),rgba(255,95,210,.20));
+    border-color:rgba(111,220,255,.5);font-weight:700}
+  .frame{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:#050a12;
+    box-shadow:0 24px 60px rgba(0,0,0,.45)}
+  .frame .bar{display:flex;align-items:center;gap:8px;padding:10px 14px;border-bottom:1px solid var(--line);
+    background:#0a1220}
+  .dot{width:9px;height:9px;border-radius:50%;background:#243a58}
+  .dot.live{background:var(--cyan);box-shadow:0 0 10px rgba(111,220,255,.7)}
+  .bar span{font-size:12px;color:var(--dim);margin-left:6px}
+  .tabs{display:flex;gap:8px;margin-left:auto}
+  .tab{font-size:12px;padding:5px 11px;border-radius:8px;border:1px solid var(--line);
+    background:#0c1626;color:var(--dim);cursor:pointer}
+  .tab.on{color:#06111c;background:var(--cyan);border-color:var(--cyan);font-weight:700}
+  iframe{display:block;width:100%;height:520px;border:0;background:#050a12}
+  @media(max-width:900px){iframe{height:420px}}
+  .note{font-size:12px;color:var(--dim);margin-top:10px;line-height:1.7}
+  section{margin-top:54px}
+  h2{font-size:18px;letter-spacing:.14em;color:var(--dim);font-weight:600;margin:0 0 18px}
+  h2 b{color:var(--text)}
+  .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  @media(max-width:820px){.grid{grid-template-columns:repeat(2,1fr)}}
+  .card{border:1px solid var(--line);border-radius:13px;padding:16px;background:linear-gradient(180deg,#0d1727,#0a1220)}
+  .card h3{margin:0;font-size:16px;letter-spacing:.08em}
+  .card .meta{color:var(--dim);font-size:12px;margin-top:6px}
+  .card .val{margin-top:12px;font-family:Consolas,monospace;font-size:20px;color:var(--cyan)}
+  .card .val small{font-size:11px;color:var(--dim);margin-left:4px}
+  .feat{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+  @media(max-width:820px){.feat{grid-template-columns:1fr}}
+  .feat div{border:1px solid var(--line);border-radius:13px;padding:16px;background:#0b1422;
+    color:var(--dim);font-size:14px;line-height:1.7}
+  .feat b{display:block;color:var(--text);margin-bottom:5px;font-size:14px;letter-spacing:.06em}
+  kbd{font-family:Consolas,monospace;background:#122033;border:1px solid #2a466b;
+    border-bottom-width:2px;border-radius:5px;padding:1px 7px;color:var(--cyan);font-size:12px}
+  footer{margin-top:60px;padding-top:20px;border-top:1px solid var(--line);color:var(--dim);
+    font-size:12px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .gif{width:100%;border-radius:14px;border:1px solid var(--line);display:block}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">S</div>
+      <div>
+        <h1>SCARTHM</h1>
+        <div class="sub">SCRATCH / TURBOWARP RHYTHM GAME</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#play">试玩</a>
+      <a href="#songs">曲目</a>
+      <a href="#docs">文档</a>
+      <a href="https://github.com/micro-CMD/scarthm">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="hero" id="play">
+    <div>
+      <div class="pill">BUILD <b>beta v1.0.0</b> · 4 TRACKS · 2 EDITIONS</div>
+      <div class="tagline">四轨下落式音游，<br>跑在<em> Scratch 积木</em>上。</div>
+      <p class="lead">
+        完整判定、连击、结算与设置系统，内置四首曲目，每首满分 1,000,000。
+        提供普通扩展版与 <b>0 扩展概念版</b>：后者全部逻辑由原生积木实现，可直接在网页里加载。
+      </p>
+      <div class="actions">
+        <a class="btn primary" href="https://github.com/micro-CMD/scarthm/releases/tag/beta">下载 .sb3</a>
+        <a class="btn" id="openFull" href="https://turbowarp.org/" target="_blank" rel="noopener">全屏打开</a>
+        <a class="btn" href="https://github.com/micro-CMD/scarthm">源码仓库</a>
+      </div>
+      <p class="note">
+        默认键位 <kbd>D</kbd> <kbd>F</kbd> <kbd>J</kbd> <kbd>K</kbd>，可在设置页改键；
+        支持判定偏移、流速与音量调节，设置码可导入导出。
+      </p>
+    </div>
+
+    <div>
+      <div class="frame">
+        <div class="bar">
+          <span class="dot live"></span><span class="dot"></span><span class="dot"></span>
+          <span id="frameLabel">概念版 · 0 扩展</span>
+          <div class="tabs">
+            <button class="tab on" data-edition="concept">概念版</button>
+            <button class="tab" data-edition="full">扩展版</button>
+          </div>
+        </div>
+        <iframe id="player" title="scarthm playable preview"
+          src="https://turbowarp.org/embed?project_url=https%3A%2F%2Fcdn.jsdelivr.net%2Fgh%2Fmicro-CMD%2Fscarthm%40main%2Fscarthm_concept.sb3&autoplay&fade=false"
+          allow="autoplay; fullscreen" allowfullscreen></iframe>
+      </div>
+      <p class="note">
+        首次加载需下载约 18 MB 工程文件，请稍候。扩展版需要 TurboWarp 加载自定义扩展，
+        若无法运行请改用概念版或下载后在本机打开。
+      </p>
+    </div>
+  </div>
+
+  <section id="songs">
+    <h2><b>曲目</b> / 4 CHARTS</h2>
+    <div class="grid">
+      <div class="card"><h3>CF</h3><div class="meta">4 LANE · 100 BPM</div><div class="val">868<small>NOTES</small></div></div>
+      <div class="card"><h3>YX</h3><div class="meta">4 LANE · 171 BPM</div><div class="val">1263<small>NOTES</small></div></div>
+      <div class="card"><h3>NUL</h3><div class="meta">4 LANE · 133 BPM</div><div class="val">1050<small>NOTES</small></div></div>
+      <div class="card"><h3>RIP</h3><div class="meta">4 LANE · 192 BPM</div><div class="val">1156<small>NOTES</small></div></div>
+    </div>
+    <p class="note">每首曲目满分均为 1,000,000；结算页显示判定分布、最大连击、准确率、评级与会话最佳成绩。</p>
+  </section>
+
+  <section>
+    <h2><b>玩法与结算</b> / FEATURES</h2>
+    <div class="feat">
+      <div><b>判定与连击</b>Perfect / Good / Bad / Miss 四档判定，实时连击与最大连击统计，AP / FC 指示器。</div>
+      <div><b>结算页</b>准确率、评级 S/A/B/C/D、判定分布、最大连击、会话最佳成绩与 NEW 记录标记。</div>
+      <div><b>练习辅助</b>判定偏移校准向导、流速与音量调节、四轨自定义键位。</div>
+      <div><b>双版本</b>扩展版使用加密设置码 SC2；概念版 0 扩展，使用纯文本 SC1 设置码。</div>
+      <div><b>可移植</b>单个 .sb3 文件，Scratch 3 / TurboWarp 均可打开，无需服务器。</div>
+      <div><b>自动化</b>每次提交自动校验四曲音符数、结算布局与扩展策略，并生成概念版。</div>
+    </div>
+  </section>
+
+  <section>
+    <h2><b>演示</b> / DEMO</h2>
+    <img class="gif" src="demo.gif" alt="scarthm demo">
+  </section>
+
+  <section id="docs">
+    <h2><b>文档</b> / DOCS</h2>
+    <div class="feat">
+      <div><b><a href="chart-format.md">谱面格式</a></b>chart-text / note_data 字段说明，如何制作自制谱。</div>
+      <div><b><a href="https://github.com/micro-CMD/scarthm#readme">README</a></b>版本、曲目、设置码与构建说明。</div>
+      <div><b><a href="https://github.com/micro-CMD/scarthm/blob/main/README.en.md">English</a></b>English overview of both builds and the toolchain.</div>
+    </div>
+  </section>
+
+  <footer>
+    <span>scarthm · built with Scratch blocks · MIT-style fan project</span>
+    <span><a href="https://github.com/micro-CMD/scarthm">github.com/micro-CMD/scarthm</a></span>
+  </footer>
+</div>
+
+<script>
+  const REPO = "micro-CMD/scarthm";
+  const files = {
+    concept: "scarthm_concept.sb3",
+    full: "scarthm.sb3"
+  };
+  const labels = { concept: "概念版 · 0 扩展", full: "扩展版 · SC2 设置码" };
+  const player = document.getElementById("player");
+  const frameLabel = document.getElementById("frameLabel");
+  const openFull = document.getElementById("openFull");
+
+  function embedUrl(file) {
+    // jsDelivr is fast and CORS-enabled; raw.githubusercontent is the fallback.
+    const url = "https://cdn.jsdelivr.net/gh/" + REPO + "@main/" + file;
+    return "https://turbowarp.org/embed?project_url=" + encodeURIComponent(url) +
+           "&autoplay&fade=false";
+  }
+
+  document.querySelectorAll(".tab").forEach(function (tab) {
+    tab.addEventListener("click", function () {
+      const edition = tab.dataset.edition;
+      document.querySelectorAll(".tab").forEach(function (t) {
+        t.classList.toggle("on", t === tab);
+      });
+      player.src = embedUrl(files[edition]);
+      frameLabel.textContent = labels[edition];
+      openFull.href = "https://turbowarp.org/?project_url=" +
+        encodeURIComponent("https://cdn.jsdelivr.net/gh/" + REPO + "@main/" + files[edition]);
+    });
+  });
+</script>
+</body>
+</html>

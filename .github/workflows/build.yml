@@ -1,0 +1,56 @@
+name: build
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Rebuild concept build from the extension build
+        run: python tools/build_concept.py
+
+      - name: Regression checks (note counts, result layout, extensions, settings codes)
+        run: python tools/verify_project.py
+
+      - name: Upload playable builds
+        uses: actions/upload-artifact@v4
+        with:
+          name: scarthm-builds
+          path: |
+            scarthm.sb3
+            scarthm_concept.sb3
+          if-no-files-found: error
+
+  release:
+    needs: verify
+    if: startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: scarthm-builds
+
+      - name: Create GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "${GITHUB_REF_NAME}" \
+            scarthm.sb3 scarthm_concept.sb3 \
+            --title "scarthm ${GITHUB_REF_NAME}" \
+            --generate-notes
