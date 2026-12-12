@@ -37,7 +37,7 @@ variables. See [`docs/chart-format.md`](docs/chart-format.md) for the format.
 - Four judgements (Perfect / Good / Bad / Miss) with combo and max combo
 - AP / FC indicator
 - Result screen: accuracy, S/A/B/C/D rank, judgement breakdown, max combo
-- Session best score per song with a NEW-record marker
+- Session best score per song with a NEW-record marker, shown as `BEST` on each song-select card
 - Judgement offset, scroll speed, music / SFX volume
 - Custom keybinds for all four lanes
 - Judgement-offset calibration wizard
