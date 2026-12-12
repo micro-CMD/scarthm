@@ -194,6 +194,24 @@ def build_import(stage):
     return [ask]
 
 
+HINT_NORMAL = "导出后自动复制到剪贴板，导入时粘贴"
+HINT_CONCEPT = "点导出显示设置码；点导入粘贴设置码"
+
+
+def set_concept_hint(data):
+    """The concept build cannot copy to the clipboard, so fix the hint text."""
+    for target in data["targets"]:
+        for b in target["blocks"].values():
+            if not isinstance(b, dict) or b.get("opcode") != "data_setvariableto":
+                continue
+            if b.get("fields", {}).get("VARIABLE", [None])[0] != "设置码":
+                continue
+            value = b.get("inputs", {}).get("VALUE")
+            if (isinstance(value, list) and len(value) > 1
+                    and isinstance(value[1], list) and value[1][:2] == [10, HINT_NORMAL]):
+                value[1] = [10, HINT_CONCEPT]
+
+
 def patch(data):
     stage = next(t for t in data["targets"] if t["name"] == "Stage")
     for target in data["targets"]:
@@ -228,9 +246,11 @@ def patch(data):
         if blocks[hat].get("next"):
             delete_chain(blocks, blocks[hat]["next"])
         blocks[hat]["next"] = None
-        first = builder(stage)
-        blocks[hat]["next"] = first[0]
-        blocks[first[0]]["parent"] = hat
+        ids = builder(stage)
+        chain(blocks, ids)
+        blocks[hat]["next"] = ids[0]
+        blocks[ids[0]]["parent"] = hat
+    set_concept_hint(data)
     data["extensions"] = []
     for t in data["targets"]:
         if "extensions" in t:

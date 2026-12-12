@@ -16,8 +16,9 @@ The concept build is generated from the extension build by
 `tools/build_concept.py`, so gameplay scripts stay in sync. Settings codes are
 not interchangeable:
 
-- Extension build: encrypted `SC2!` format
-- Concept build: plain `SC1|v1|offset|speed|music|sfx|k1|k2|k3|k4`
+- Extension build: encrypted `SC2!` format, copied to the clipboard on export
+- Concept build: plain `SC1|v1|offset|speed|music|sfx|k1|k2|k3|k4`, shown in
+  the `设置码` monitor at the top (vanilla Scratch cannot touch the clipboard)
 
 ## Charts
 

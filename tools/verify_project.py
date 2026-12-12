@@ -132,6 +132,45 @@ def check_settings_handlers(label, data, concept):
             fail("%s: normal build lost SC2 encrypted export" % label)
 
 
+def check_settings_ui(label, data):
+    """Export must reveal the code, and the buttons must sit above the panel."""
+    st = stage_of(data)
+    ops = []
+    for b in st["blocks"].values():
+        if isinstance(b, dict) and b.get("opcode") == "event_whenbroadcastreceived" \
+                and b.get("fields", {}).get("BROADCAST_OPTION", [None])[0] == "导出设置码":
+            cur = b.get("next")
+            seen = set()
+            while cur and cur in st["blocks"] and cur not in seen:
+                seen.add(cur)
+                blk = st["blocks"][cur]
+                ops.append(blk.get("opcode"))
+                cur = blk.get("next")
+    if "data_showvariable" not in ops:
+        fail("%s: export never shows the settings-code monitor" % label)
+    for name in ("导出设置码", "导入设置码"):
+        target = next((t for t in data["targets"] if t["name"] == name), None)
+        if target is None:
+            continue
+        for b in target["blocks"].values():
+            if not (isinstance(b, dict) and b.get("opcode") == "event_whenbroadcastreceived"
+                    and b.get("fields", {}).get("BROADCAST_OPTION", [None])[0] == "打开设置"):
+                continue
+            chain_ops = []
+            cur = b.get("next")
+            seen = set()
+            while cur and cur in target["blocks"] and cur not in seen:
+                seen.add(cur)
+                blk = target["blocks"][cur]
+                chain_ops.append(blk.get("opcode"))
+                cur = blk.get("next")
+            if "control_wait" not in chain_ops:
+                fail("%s: %s does not wait before going to front" % (label, name))
+            elif "looks_gotofrontback" in chain_ops:
+                if chain_ops.index("control_wait") > chain_ops.index("looks_gotofrontback"):
+                    fail("%s: %s goes to front before the wait" % (label, name))
+
+
 def check_extensions(label, data, concept):
     exts = set(data.get("extensions") or [])
     if concept:
@@ -155,6 +194,7 @@ def main():
         check_notes("normal", normal)
         check_result_layout("normal", normal)
         check_settings_handlers("normal", normal, False)
+        check_settings_ui("normal", normal)
 
     if concept:
         check_extensions("concept", concept, True)
@@ -163,6 +203,7 @@ def main():
         check_notes("concept", concept)
         check_result_layout("concept", concept)
         check_settings_handlers("concept", concept, True)
+        check_settings_ui("concept", concept)
 
     print("note counts: " + ", ".join(notes_ok))
     if failures:
